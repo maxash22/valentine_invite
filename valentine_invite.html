@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #fff5fa;
+      font-family: "Arial", sans-serif;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+      color: #444;
+    }
+
+    h1 {
+      margin-top: 60px;
+      color: #e91e63;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      padding: 15px 36px;
+      font-size: 18px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #e91e63;
+      color: white;
+      margin-top: 30px;
+      box-shadow: 0 6px 15px rgba(233,30,99,0.3);
+    }
+
+    #no {
+      background: #ffd6e8;
+      color: #b85c84;
+      position: absolute;
+      left: 50%;
+      top: 65%;
+      transform: translate(-50%, -50%);
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: float 2s ease-out forwards;
+    }
+
+    @keyframes float {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-80px); }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Will you be my Valentine, Nova? 💘</h1>
+  <p>I’d be so happy if you said yes 🥰</p>
+
+  <button id="yes" onclick="yesClicked()">YES 💖</button>
+  <button id="no">NO 🙈</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 80);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="margin-top:100px;">YAY!! 💖</h1>
+        <p style="font-size:22px;">
+          Nova, you just made my day 🥹<br>
+          Happy Valentine’s 💘
+        </p>
+      `;
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "70vh";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+  </script>
+</body>
+</html>
